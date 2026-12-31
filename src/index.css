@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-dvh bg-masa font-sans text-tinta antialiased;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: #e2a63b;
+    color: #241711;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b8452a;
+    outline-offset: 2px;
+  }
+
+  dialog {
+    color: #2b1d16;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-150 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98];
+  }
+
+  .btn-sm {
+    @apply min-h-[36px] rounded-lg px-3 py-1.5 text-xs;
+  }
+
+  .btn-primario {
+    @apply bg-terracota text-crema hover:bg-terracota-dark;
+  }
+
+  .btn-secundario {
+    @apply border border-borde-fuerte bg-papel text-tinta hover:bg-crema;
+  }
+
+  .btn-fantasma {
+    @apply text-tinta/75 hover:bg-tinta/[0.06] hover:text-tinta;
+  }
+
+  .btn-peligro {
+    @apply border border-peligro/25 bg-peligro-bg text-peligro hover:border-peligro/40 hover:bg-[#F3D3CC];
+  }
+
+  .btn-verde {
+    @apply bg-[#1F6B45] text-white hover:bg-[#185A39];
+  }
+
+  .btn-icono {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-tinta/65 transition hover:bg-tinta/[0.07] hover:text-tinta active:scale-95 disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .campo {
+    @apply w-full rounded-xl border border-borde bg-crema/70 px-3.5 py-2.5 text-sm text-tinta placeholder:text-tinta/35 transition focus:border-terracota focus:bg-papel focus:outline-none focus:ring-2 focus:ring-terracota/20 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .campo[aria-invalid="true"] {
+    @apply border-peligro/60 focus:border-peligro focus:ring-peligro/20;
+  }
+
+  .etiqueta {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-tinta/55;
+  }
+
+  .tarjeta {
+    @apply rounded-2xl border border-borde bg-papel;
+  }
+
+  .enlace {
+    @apply font-semibold text-terracota underline decoration-terracota/30 underline-offset-4 transition hover:text-terracota-dark hover:decoration-terracota;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold leading-5;
+  }
+
+  .tabla-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fondo-comal {
+    background-color: #241711;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(226, 166, 59, 0.16), transparent 42%),
+      radial-gradient(circle at 82% 84%, rgba(184, 69, 42, 0.2), transparent 46%);
+  }
+
+  .fondo-papel {
+    background-color: #fffdf8;
+    background-image: radial-gradient(rgba(43, 29, 22, 0.055) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+}
+
+/* Diálogos con <dialog> nativo (en components para que las utilidades puedan sobrescribirlos) */
+@layer components {
+.dialogo {
+  @apply border-0 bg-transparent p-0 text-tinta;
+  max-width: none;
+  max-height: none;
+}
+
+.dialogo::backdrop {
+  background: rgba(24, 14, 9, 0.58);
+  backdrop-filter: blur(2px);
+}
+
+.dialogo-centrado {
+  margin: auto;
+  width: min(calc(100vw - 1.5rem), 100%);
+}
+
+.dialogo-ancho-sm {
+  max-width: 28rem;
+}
+
+.dialogo-ancho-md {
+  max-width: 34rem;
+}
+
+.dialogo-ancho-lg {
+  max-width: 44rem;
+}
+
+.dialogo-ancho-xl {
+  max-width: 56rem;
+}
+
+.dialogo-lateral {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(100vw, 28.5rem);
+}
+
+.dialogo[open] {
+  animation: dialogo-entrar 0.22s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.dialogo-lateral[open] {
+  animation: dialogo-lateral-entrar 0.26s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.dialogo-panel {
+  @apply flex max-h-[min(90dvh,54rem)] flex-col overflow-hidden rounded-2xl border border-borde bg-papel shadow-dialogo;
+}
+
+.dialogo-lateral .dialogo-panel {
+  @apply h-full max-h-none rounded-none border-0 shadow-none sm:rounded-l-3xl sm:border-l;
+}
+
+.dialogo-panel.fondo-comal {
+  background-color: #241711;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(226, 166, 59, 0.16), transparent 42%),
+    radial-gradient(circle at 82% 84%, rgba(184, 69, 42, 0.2), transparent 46%);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dialogo-cabecera {
+  @apply flex shrink-0 items-start justify-between gap-4 border-b border-borde px-5 py-4 sm:px-6;
+}
+
+.dialogo-cuerpo {
+  @apply min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-6;
+}
+
+.dialogo-pie {
+  @apply flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-borde bg-crema/60 px-5 py-4 sm:px-6;
+}
+}
+
+@keyframes dialogo-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dialogo-lateral-entrar {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Scrollbar discreto */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(43, 29, 22, 0.28) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
