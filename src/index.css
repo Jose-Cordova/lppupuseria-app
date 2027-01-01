@@ -17,8 +17,8 @@
   }
 
   ::selection {
-    background: #e2a63b;
-    color: #241711;
+    background: #ffb703;
+    color: #063b36;
   }
 
   h1,
@@ -32,18 +32,18 @@
   }
 
   :focus-visible {
-    outline: 2px solid #b8452a;
+    outline: 2px solid #d83b1f;
     outline-offset: 2px;
   }
 
   dialog {
-    color: #2b1d16;
+    color: #0e2a25;
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-150 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98];
+    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98];
   }
 
   .btn-sm {
@@ -51,11 +51,11 @@
   }
 
   .btn-primario {
-    @apply bg-terracota text-crema hover:bg-terracota-dark;
+    @apply bg-terracota text-white shadow-coral hover:-translate-y-0.5 hover:bg-terracota-dark;
   }
 
   .btn-secundario {
-    @apply border border-borde-fuerte bg-papel text-tinta hover:bg-crema;
+    @apply border border-borde-fuerte bg-papel text-tinta hover:-translate-y-0.5 hover:border-tinta/30 hover:bg-crema;
   }
 
   .btn-fantasma {
@@ -63,11 +63,11 @@
   }
 
   .btn-peligro {
-    @apply border border-peligro/25 bg-peligro-bg text-peligro hover:border-peligro/40 hover:bg-[#F3D3CC];
+    @apply border border-peligro/25 bg-peligro-bg text-peligro hover:border-peligro/40 hover:bg-[#F7D2CB];
   }
 
   .btn-verde {
-    @apply bg-[#1F6B45] text-white hover:bg-[#185A39];
+    @apply bg-[#1E7A45] text-white hover:-translate-y-0.5 hover:bg-[#176137];
   }
 
   .btn-icono {
@@ -75,7 +75,7 @@
   }
 
   .campo {
-    @apply w-full rounded-xl border border-borde bg-crema/70 px-3.5 py-2.5 text-sm text-tinta placeholder:text-tinta/35 transition focus:border-terracota focus:bg-papel focus:outline-none focus:ring-2 focus:ring-terracota/20 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply w-full rounded-xl border border-borde bg-papel px-3.5 py-2.5 text-sm text-tinta placeholder:text-tinta/40 transition focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/20 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .campo[aria-invalid="true"] {
@@ -87,7 +87,7 @@
   }
 
   .tarjeta {
-    @apply rounded-2xl border border-borde bg-papel;
+    @apply rounded-2xl border border-borde bg-papel shadow-[0_1px_0_rgba(14,42,37,.03)];
   }
 
   .enlace {
@@ -103,15 +103,17 @@
   }
 
   .fondo-comal {
-    background-color: #241711;
+    background-color: #063b36;
     background-image:
-      radial-gradient(circle at 18% 12%, rgba(226, 166, 59, 0.16), transparent 42%),
-      radial-gradient(circle at 82% 84%, rgba(184, 69, 42, 0.2), transparent 46%);
+      radial-gradient(circle at 12% 8%, rgba(255, 183, 3, 0.22), transparent 38%),
+      radial-gradient(circle at 88% 18%, rgba(14, 159, 150, 0.3), transparent 42%),
+      radial-gradient(circle at 72% 96%, rgba(216, 59, 31, 0.22), transparent 46%),
+      linear-gradient(135deg, #063b36 0%, #0a4a41 55%, #063b36 100%);
   }
 
   .fondo-papel {
-    background-color: #fffdf8;
-    background-image: radial-gradient(rgba(43, 29, 22, 0.055) 1px, transparent 1px);
+    background-color: #ffffff;
+    background-image: radial-gradient(rgba(14, 42, 37, 0.06) 1px, transparent 1px);
     background-size: 18px 18px;
   }
 }
@@ -125,8 +127,8 @@
 }
 
 .dialogo::backdrop {
-  background: rgba(24, 14, 9, 0.58);
-  backdrop-filter: blur(2px);
+  background: rgba(4, 25, 22, 0.58);
+  backdrop-filter: blur(3px);
 }
 
 .dialogo-centrado {
@@ -174,10 +176,12 @@
 }
 
 .dialogo-panel.fondo-comal {
-  background-color: #241711;
+  background-color: #063b36;
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(226, 166, 59, 0.16), transparent 42%),
-    radial-gradient(circle at 82% 84%, rgba(184, 69, 42, 0.2), transparent 46%);
+    radial-gradient(circle at 12% 8%, rgba(255, 183, 3, 0.22), transparent 38%),
+    radial-gradient(circle at 88% 18%, rgba(14, 159, 150, 0.3), transparent 42%),
+    radial-gradient(circle at 72% 96%, rgba(216, 59, 31, 0.22), transparent 46%),
+    linear-gradient(135deg, #063b36 0%, #0a4a41 55%, #063b36 100%);
   border-color: rgba(255, 255, 255, 0.1);
 }
 
@@ -217,7 +221,7 @@
 /* Scrollbar discreto */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(43, 29, 22, 0.28) transparent;
+  scrollbar-color: rgba(14, 42, 37, 0.3) transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

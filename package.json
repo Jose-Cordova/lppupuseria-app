@@ -1,5 +1,5 @@
 {
-  "name": "lppupuseria-web",
+  "name": "lppupuseria-app",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,8 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^6.0.2",
-    "@fontsource-variable/fraunces": "^6.0.3",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
     "axios": "^1.23.0",
     "jwt-decode": "^4.0.0",
     "primeicons": "^8.1.0",

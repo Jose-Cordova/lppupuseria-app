@@ -1,4 +1,4 @@
-// Marca de LPPupusería: sello de pupusa en el comal + palabra en Fraunces.
+// Marca de LPPupusería: sello de pupusa en el comal + palabra en Bricolage Grotesque.
 export default function Marca({ compacta = false, className = "", tamano = "md" }) {
   const caja = tamano === "sm" ? "h-8 w-8" : "h-10 w-10";
   const letra = tamano === "sm" ? "text-lg" : "text-xl sm:text-2xl";
@@ -13,11 +13,11 @@ export default function Marca({ compacta = false, className = "", tamano = "md" 
           <ellipse cx="9.2" cy="9.6" rx="1.8" ry="1" fill="#9C5B25" opacity=".55" transform="rotate(-25 9.2 9.6)" />
           <ellipse cx="14.6" cy="10.2" rx="1.5" ry=".9" fill="#9C5B25" opacity=".5" transform="rotate(20 14.6 10.2)" />
           <ellipse cx="11" cy="14.4" rx="1.6" ry=".9" fill="#9C5B25" opacity=".5" transform="rotate(10 11 14.4)" />
-          <circle cx="15" cy="14" r="1" fill="#567544" />
+          <circle cx="15" cy="14" r="1" fill="#3E9B4F" />
         </svg>
       </span>
       {!compacta && (
-        <span className={`font-display ${letra} font-semibold leading-none tracking-tight`}>
+        <span className={`font-display ${letra} font-bold leading-none tracking-tight`}>
           LPPupusería
         </span>
       )}
