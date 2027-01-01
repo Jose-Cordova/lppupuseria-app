@@ -9,8 +9,8 @@ export const confirmar = ({ titulo, texto = "", boton = "Sí, continuar", peligr
     showCancelButton: true,
     confirmButtonText: boton,
     cancelButtonText: "Cancelar",
-    confirmButtonColor: peligro ? "#A83224" : "#B8452A",
-    cancelButtonColor: "#7A6A60",
+    confirmButtonColor: peligro ? "#C02A20" : "#D83B1F",
+    cancelButtonColor: "#4B6A65",
     reverseButtons: true,
     focusCancel: true,
   }).then((resultado) => resultado.isConfirmed);

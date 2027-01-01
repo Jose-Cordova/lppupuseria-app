@@ -97,7 +97,13 @@ export default function Login() {
       <aside className="fondo-comal relative hidden flex-col justify-between overflow-hidden p-10 text-crema lg:flex xl:p-14">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{ backgroundImage: "radial-gradient(#FFF9EF 1px, transparent 1px)", backgroundSize: "22px 22px" }}
+          style={{ backgroundImage: "radial-gradient(#FCFDF7 1px, transparent 1px)", backgroundSize: "22px 22px" }}
+          aria-hidden="true"
+        />
+        <div className="pointer-events-none absolute -left-20 top-1/3 h-72 w-72 rounded-full bg-maiz/20 blur-3xl animate-flotar-lento" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute -right-16 bottom-10 h-80 w-80 rounded-full bg-turquesa/25 blur-3xl animate-flotar"
+          style={{ animationDelay: "-2s" }}
           aria-hidden="true"
         />
         <Link to="/" className="relative w-fit" aria-label="Volver al menú">
@@ -109,7 +115,7 @@ export default function Login() {
             <PupusaIlustracion variante="revuelta" className="h-28 w-28 -rotate-6 drop-shadow-2xl" />
             <PupusaIlustracion variante="loroco" className="h-20 w-20 translate-y-2 rotate-6 drop-shadow-2xl" />
           </div>
-          <p className="font-display text-4xl font-semibold leading-[1.08] tracking-tight xl:text-5xl">
+          <p className="font-display text-4xl font-bold leading-[1.06] tracking-[-0.02em] xl:text-5xl">
             La cola de la cocina, en orden y sin cuadernos.
           </p>
           <p className="mt-4 text-base leading-relaxed text-crema/60">
