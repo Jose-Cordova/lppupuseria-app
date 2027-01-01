@@ -3,14 +3,12 @@ FROM node:22-alpine AS build
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci
+RUN npm ci --fetch-retries=5 --fetch-retry-mintimeout=10000 --fetch-retry-maxtimeout=60000 --fetch-timeout=300000
 
 COPY . .
 
 ARG VITE_API_URL=/api
-ARG VITE_WHATSAPP_NUMERO=50370000000
-ENV VITE_API_URL=${VITE_API_URL} \
-    VITE_WHATSAPP_NUMERO=${VITE_WHATSAPP_NUMERO}
+ENV VITE_API_URL=${VITE_API_URL}
 
 RUN npm run build
 
