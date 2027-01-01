@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 // useEffect se usa solo para la carga asíncrona de insumos (setState en callbacks).
-import { FiAlertCircle, FiLoader, FiPlus, FiSave, FiTrash2 } from "react-icons/fi";
+import { FiAlertCircle, FiImage, FiLoader, FiPlus, FiSave, FiTrash2 } from "react-icons/fi";
 import Modal from "../ui/Modal";
 import Campo from "../ui/Campo";
 import { erroresDeApi, repartirErrores } from "../../utils/erroresCampos";
@@ -12,11 +12,13 @@ import * as insumoService from "../../services/insumoService";
 
 const FILA_VACIA = { insumoId: "", cantidad: "1" };
 
+const MAX_IMAGEN_BYTES = 5 * 1024 * 1024;
+const EXTENSIONES_IMAGEN = ["jpg", "jpeg", "png", "webp", "gif", "avif"];
+
 const FORM_VACIO = {
   nombre: "",
   descripcion: "",
   precio: "",
-  imagenUrl: "",
   insumos: [{ ...FILA_VACIA }],
 };
 
@@ -24,7 +26,7 @@ const CAMPOS_VACIOS = {
   nombre: "",
   descripcion: "",
   precio: "",
-  imagenUrl: "",
+  imagen: "",
   insumos: "",
 };
 
@@ -40,7 +42,6 @@ const formInicial = (producto) => {
     nombre: producto.nombre ?? "",
     descripcion: producto.descripcion ?? "",
     precio: String(producto.precio ?? ""),
-    imagenUrl: producto.imagenUrl ?? "",
     insumos: filas.length ? filas : [{ ...FILA_VACIA }],
   };
 };
@@ -50,6 +51,12 @@ export default function ProductoFormDialog({ producto, onCerrar, onGuardado }) {
   const [form, setForm] = useState(() => formInicial(producto));
   const [errores, setErrores] = useState(ERRORES_VACIOS);
   const [enviando, setEnviando] = useState(false);
+  // Imagen: archivo nuevo elegido, vista previa (URL existente o blob local) y si se quita la actual.
+  const [imagen, setImagen] = useState(() => ({
+    archivo: null,
+    preview: producto?.imagenUrl ?? null,
+    quitar: false,
+  }));
 
   const [insumos, setInsumos] = useState([]);
   const [cargandoInsumos, setCargandoInsumos] = useState(true);
@@ -74,6 +81,14 @@ export default function ProductoFormDialog({ producto, onCerrar, onGuardado }) {
       vigente = false;
     };
   }, []);
+
+  // Libera la URL temporal de la vista previa al reemplazarla o cerrar el diálogo.
+  useEffect(
+    () => () => {
+      if (imagen.preview?.startsWith("blob:")) URL.revokeObjectURL(imagen.preview);
+    },
+    [imagen.preview],
+  );
 
   const opciones = useMemo(() => {
     const lista = [...insumos];
@@ -100,6 +115,41 @@ export default function ProductoFormDialog({ producto, onCerrar, onGuardado }) {
       ...prev,
       campos: { ...prev.campos, [campo]: "" },
     }));
+  };
+
+  const elegirImagen = (evento) => {
+    const input = evento.target;
+    const archivo = input.files?.[0];
+    input.value = "";
+    if (!archivo) return;
+
+    const extension = archivo.name.includes(".")
+      ? archivo.name.split(".").pop().toLowerCase()
+      : "";
+    let error = "";
+    if (!archivo.type.startsWith("image/") || !EXTENSIONES_IMAGEN.includes(extension)) {
+      error = "Formato de imagen no permitido. Usa JPG, PNG, WEBP, GIF o AVIF.";
+    } else if (archivo.size > MAX_IMAGEN_BYTES) {
+      error = "La imagen supera el tamaño máximo de 5 MB.";
+    }
+
+    if (error) {
+      setErrores((prev) => ({ ...prev, campos: { ...prev.campos, imagen: error } }));
+      return;
+    }
+    setImagen((prev) => {
+      if (prev.preview?.startsWith("blob:")) URL.revokeObjectURL(prev.preview);
+      return { archivo, preview: URL.createObjectURL(archivo), quitar: false };
+    });
+    setErrores((prev) => ({ ...prev, campos: { ...prev.campos, imagen: "" } }));
+  };
+
+  const quitarImagen = () => {
+    setImagen((prev) => {
+      if (prev.preview?.startsWith("blob:")) URL.revokeObjectURL(prev.preview);
+      return { archivo: null, preview: null, quitar: Boolean(producto?.imagenUrl) };
+    });
+    setErrores((prev) => ({ ...prev, campos: { ...prev.campos, imagen: "" } }));
   };
 
   const cambiarFila = (indice, campo, valor) => {
@@ -139,9 +189,6 @@ export default function ProductoFormDialog({ producto, onCerrar, onGuardado }) {
 
     if (form.descripcion.trim().length > 255) {
       campos.descripcion = "La descripción no debe superar 255 caracteres.";
-    }
-    if (form.imagenUrl.trim().length > 500) {
-      campos.imagenUrl = "La URL de imagen no debe superar 500 caracteres.";
     }
     validarDecimal(form.precio, {
       etiqueta: "El precio",
@@ -198,20 +245,20 @@ export default function ProductoFormDialog({ producto, onCerrar, onGuardado }) {
       nombre: form.nombre.trim(),
       descripcion: form.descripcion.trim() || null,
       precio: aNumero(form.precio),
-      imagenUrl: form.imagenUrl.trim() || null,
       insumos: form.insumos.map((fila) => ({
         insumoId: Number(fila.insumoId),
         cantidad: aNumero(fila.cantidad),
       })),
+      quitarImagen: esEdicion && imagen.quitar,
     };
 
     setEnviando(true);
     setErrores(ERRORES_VACIOS);
     try {
       if (esEdicion) {
-        await productoService.actualizar(producto.id, body);
+        await productoService.actualizar(producto.id, body, imagen.archivo);
       } else {
-        await productoService.crear(body);
+        await productoService.crear(body, imagen.archivo);
       }
       onGuardado(esEdicion ? "Producto actualizado" : "Producto creado");
     } catch (error) {
@@ -321,19 +368,54 @@ export default function ProductoFormDialog({ producto, onCerrar, onGuardado }) {
               />
             </div>
           </Campo>
-          <Campo etiqueta="URL de imagen (opcional)" htmlFor="producto-imagen" error={errores.campos.imagenUrl}>
-            <input
-              id="producto-imagen"
-              className="campo"
-              value={form.imagenUrl}
-              maxLength={500}
-              placeholder="https://…"
-              aria-invalid={Boolean(errores.campos.imagenUrl)}
-              aria-describedby={errores.campos.imagenUrl ? "producto-imagen-error" : undefined}
-              onChange={(e) => cambiar("imagenUrl", e.target.value)}
-              disabled={enviando}
-            />
-          </Campo>
+        </div>
+
+        <div className="rounded-2xl border border-borde bg-crema/50 p-4">
+          <p className="etiqueta">Imagen de la pupusa (opcional)</p>
+          <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-start">
+            <div className="relative grid h-28 w-28 shrink-0 place-items-center overflow-hidden rounded-2xl border border-borde bg-papel">
+              {imagen.preview ? (
+                <img
+                  src={imagen.preview}
+                  alt="Vista previa de la pupusa"
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <FiImage className="text-tinta/25" size={30} aria-hidden="true" />
+              )}
+            </div>
+            <div className="min-w-0 flex-1 space-y-2">
+              <Campo etiqueta="Elegir imagen" htmlFor="producto-imagen" error={errores.campos.imagen}>
+                <input
+                  id="producto-imagen"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                  className="campo cursor-pointer file:mr-3 file:rounded-lg file:border-0 file:bg-maiz/35 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-tinta hover:file:bg-maiz/55"
+                  aria-invalid={Boolean(errores.campos.imagen)}
+                  aria-describedby={
+                    errores.campos.imagen
+                      ? "producto-imagen-error"
+                      : "producto-imagen-ayuda"
+                  }
+                  onChange={elegirImagen}
+                  disabled={enviando}
+                />
+              </Campo>
+              <p id="producto-imagen-ayuda" className="text-xs text-tinta/50">
+                JPG, PNG, WEBP, GIF o AVIF. Máximo 5 MB. Si no eliges una, se usa la ilustración.
+              </p>
+              {imagen.preview && (
+                <button
+                  type="button"
+                  className="btn btn-peligro btn-sm"
+                  onClick={quitarImagen}
+                  disabled={enviando}
+                >
+                  <FiTrash2 size={14} aria-hidden="true" /> Quitar imagen
+                </button>
+              )}
+            </div>
+          </div>
         </div>
 
         <section aria-labelledby="titulo-receta-form" className="rounded-2xl border border-borde bg-crema/50 p-4">
