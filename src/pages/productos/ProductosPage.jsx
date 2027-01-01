@@ -4,6 +4,7 @@ import {
   FiEdit2,
   FiEye,
   FiEyeOff,
+  FiImage,
   FiInbox,
   FiLoader,
   FiPlus,
@@ -23,7 +24,6 @@ const ORDENES = [
   { valor: "nombre,desc", etiqueta: "Nombre (Z–A)" },
   { valor: "precio,asc", etiqueta: "Precio: menor primero" },
   { valor: "precio,desc", etiqueta: "Precio: mayor primero" },
-  { valor: "actualizadoEn,desc", etiqueta: "Actualizados recientemente" },
 ];
 
 const OPCIONES_ACTIVO = [
@@ -219,13 +219,29 @@ export default function ProductosPage() {
                     const receta = producto.insumos || [];
                     return (
                       <tr key={producto.id} className="transition hover:bg-crema/40">
-                        <td className="max-w-[280px] px-4 py-3.5 sm:px-5">
-                          <p className="font-semibold text-tinta">{producto.nombre}</p>
-                          {producto.descripcion && (
-                            <p className="mt-0.5 line-clamp-1 text-xs text-tinta/50">
-                              {producto.descripcion}
-                            </p>
-                          )}
+                        <td className="max-w-[320px] px-4 py-3.5 sm:px-5">
+                          <div className="flex items-center gap-3">
+                            <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-borde bg-crema">
+                              {producto.imagenUrl ? (
+                                <img
+                                  src={producto.imagenUrl}
+                                  alt=""
+                                  className="h-full w-full object-cover"
+                                  loading="lazy"
+                                />
+                              ) : (
+                                <FiImage className="text-tinta/25" size={18} aria-hidden="true" />
+                              )}
+                            </span>
+                            <div className="min-w-0">
+                              <p className="font-semibold text-tinta">{producto.nombre}</p>
+                              {producto.descripcion && (
+                                <p className="mt-0.5 line-clamp-1 text-xs text-tinta/50">
+                                  {producto.descripcion}
+                                </p>
+                              )}
+                            </div>
+                          </div>
                         </td>
                         <td className="px-4 py-3.5 font-semibold tabular-nums text-tinta">
                           {moneda(producto.precio)}
