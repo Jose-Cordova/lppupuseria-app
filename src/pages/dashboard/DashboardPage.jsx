@@ -10,7 +10,7 @@ import {
   FiTrendingUp,
 } from "react-icons/fi";
 import BadgeEstado from "../../components/ui/BadgeEstado";
-import { fechaHora, fechaLarga, hora, esHoy } from "../../utils/fechaSV";
+import { fechaHora, fechaLarga, esHoy } from "../../utils/fechaSV";
 import { mensajeError, moneda, numero, redondear2 } from "../../utils/formato";
 import { ESTADOS_PEDIDO, ESTILO_ESTADO, ETIQUETA_ESTADO } from "../../utils/estadosPedido";
 import { traerTodo } from "../../services/helpers";
@@ -29,14 +29,14 @@ export default function DashboardPage() {
   const [datos, setDatos] = useState({ pedidos: [], insumos: [], productos: [] });
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
-  const [actualizadoEn, setActualizadoEn] = useState(null);
+  const [cargado, setCargado] = useState(false);
 
   const cargar = useCallback(async () => {
     setCargando(true);
     setError(null);
     try {
       setDatos(await pedirDatos());
-      setActualizadoEn(new Date());
+      setCargado(true);
     } catch (e) {
       setError(e);
     } finally {
@@ -51,7 +51,7 @@ export default function DashboardPage() {
       .then((res) => {
         if (!vigente) return;
         setDatos(res);
-        setActualizadoEn(new Date());
+        setCargado(true);
       })
       .catch((e) => {
         if (vigente) setError(e);
@@ -152,7 +152,7 @@ export default function DashboardPage() {
     [metricas.bajoMinimo],
   );
 
-  const primeraCarga = cargando && !actualizadoEn;
+  const primeraCarga = cargando && !cargado;
 
   return (
     <div>
@@ -162,12 +162,7 @@ export default function DashboardPage() {
           <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight text-tinta sm:text-4xl">
             Dashboard
           </h1>
-          <p className="mt-1.5 text-sm text-tinta/60">
-            {fechaLarga()}
-            {actualizadoEn && (
-              <span className="text-tinta/45"> · Actualizado {hora(actualizadoEn.toISOString())}</span>
-            )}
-          </p>
+          <p className="mt-1.5 text-sm text-tinta/60">{fechaLarga()}</p>
         </div>
         <button
           type="button"
@@ -207,7 +202,7 @@ export default function DashboardPage() {
             <div className="h-80 animate-pulse rounded-2xl border border-borde bg-papel/70" />
           </div>
         </div>
-      ) : !actualizadoEn && error ? null : (
+      ) : !cargado && error ? null : (
         <>
           <div className="relative grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {cargando && (

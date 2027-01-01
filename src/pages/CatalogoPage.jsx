@@ -2,9 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   FiArrowDown,
+  FiCheckCircle,
   FiClock,
   FiGrid,
-  FiMessageCircle,
   FiRefreshCw,
   FiSearch,
   FiShoppingBag,
@@ -14,7 +14,6 @@ import {
 import { useAuth } from "../auth/useAuth";
 import { useToast } from "../components/ui/useToast";
 import Marca from "../components/Marca";
-import PortadaComal from "../components/catalogo/PortadaComal";
 import TarjetaProducto from "../components/catalogo/TarjetaProducto";
 import PersonalizarDialog from "../components/catalogo/PersonalizarDialog";
 import CarritoDrawer from "../components/catalogo/CarritoDrawer";
@@ -25,6 +24,12 @@ import { useListaPaginada } from "../utils/useListaPaginada";
 import { moneda, mensajeError, redondear2 } from "../utils/formato";
 import { traerTodo } from "../services/helpers";
 import * as productoService from "../services/productoService";
+
+const ACENTOS_PASOS = [
+  { numero: "bg-maiz text-comal", halo: "bg-maiz/25", borde: "hover:border-maiz" },
+  { numero: "bg-terracota text-white", halo: "bg-terracota/15", borde: "hover:border-terracota" },
+  { numero: "bg-turquesa text-white", halo: "bg-turquesa/15", borde: "hover:border-turquesa" },
+];
 
 const PASOS = [
   {
@@ -38,9 +43,9 @@ const PASOS = [
       "Escribe tu nombre, teléfono y notas. Reservamos los insumos y tu pedido entra a la cola de la cocina.",
   },
   {
-    titulo: "Envía por WhatsApp",
+    titulo: "Llega a la cocina",
     texto:
-      "Te dejamos el resumen listo para enviar a la pupusería y dar seguimiento a tu pedido.",
+      "Tu pedido entra directo a la cola de la pupusería. No tienes que enviar nada más.",
   },
 ];
 
@@ -118,6 +123,10 @@ export default function CatalogoPage() {
     <div id="inicio" className="min-h-dvh bg-masa pb-20 sm:pb-0">
       {/* Encabezado */}
       <header className="fondo-comal sticky top-0 z-40 border-b border-white/10 text-crema">
+        <div
+          className="h-1 w-full bg-[linear-gradient(90deg,#FFB703_0%,#FFB703_22%,#D83B1F_22%,#D83B1F_48%,#0E9F96_48%,#0E9F96_74%,#3E9B4F_74%,#3E9B4F_100%)]"
+          aria-hidden="true"
+        />
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <a href="#inicio" className="shrink-0" aria-label="LPPupusería, ir al inicio">
             <Marca />
@@ -151,7 +160,7 @@ export default function CatalogoPage() {
             <button
               type="button"
               onClick={() => setCarritoAbierto(true)}
-              className="relative inline-flex h-10 items-center gap-2 rounded-xl bg-maiz px-3.5 text-sm font-bold text-comal transition hover:bg-[#F0BE62] active:scale-95"
+              className="relative inline-flex h-10 items-center gap-2 rounded-xl bg-maiz px-3.5 text-sm font-bold text-comal shadow-maiz transition hover:-translate-y-0.5 hover:bg-[#FFD166] active:scale-95"
               aria-label={`Abrir mi pedido, ${carrito.cantidadTotal} unidades`}
             >
               <FiShoppingBag size={17} aria-hidden="true" />
@@ -167,31 +176,43 @@ export default function CatalogoPage() {
       </header>
 
       {/* Portada */}
-      <section className="fondo-comal relative overflow-hidden text-crema">
+      <section className="relative overflow-hidden bg-comal text-crema">
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{ backgroundImage: "radial-gradient(#FFF9EF 1px, transparent 1px)", backgroundSize: "22px 22px" }}
+          className="absolute inset-0 bg-cover bg-[position:62%_center] bg-no-repeat"
+          style={{ backgroundImage: "url('/pupusas.jpg')" }}
           aria-hidden="true"
         />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:pb-24 lg:pt-16">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-maiz/25 bg-maiz/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-maiz">
-              <span className="h-1.5 w-1.5 rounded-full bg-maiz" aria-hidden="true" />
+        <div
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,59,54,.86)_0%,rgba(6,59,54,.74)_52%,rgba(6,59,54,.94)_100%)] lg:bg-[linear-gradient(90deg,#063B36_0%,rgba(6,59,54,.95)_32%,rgba(6,59,54,.64)_55%,rgba(6,59,54,.22)_82%,rgba(6,59,54,.06)_100%)]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style={{ backgroundImage: "radial-gradient(#FCFDF7 1px, transparent 1px)", backgroundSize: "22px 22px" }}
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-maiz/20 blur-3xl animate-flotar-lento"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto flex min-h-[540px] max-w-6xl items-center px-4 pb-16 pt-12 sm:px-6 lg:min-h-[620px] lg:pb-24 lg:pt-16">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 rounded-full bg-maiz px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-comal shadow-maiz">
+              <span className="h-1.5 w-1.5 rounded-full bg-terracota" aria-hidden="true" />
               Pupusería salvadoreña · Hechas a mano
             </p>
-            <h1 className="mt-5 font-display text-[2.6rem] font-semibold leading-[1.04] tracking-tight sm:text-6xl">
-              Pupusas al momento,{" "}
-              <em className="font-light italic text-maiz">armadas a tu gusto.</em>
+            <h1 className="mt-5 font-display text-[2.7rem] font-bold leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-[4.3rem]">
+              Pupusas al momento, <span className="text-maiz">armadas a tu gusto.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-crema/70 sm:text-lg">
-              Elige tus pupusas, quítales lo que no te gusta o súmales extras. Confirmas por
-              WhatsApp y las preparamos por orden de llegada.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-crema/75 sm:text-lg">
+              Elige tus pupusas, quítales lo que no te gusta o súmales extras. Confirmas y tu
+              pedido entra directo a la cola de la cocina; las preparamos por orden de llegada.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a href="#menu" className="btn bg-maiz text-comal hover:bg-[#F0BE62]">
+              <a href="#menu" className="btn bg-maiz font-bold text-comal shadow-maiz hover:-translate-y-0.5 hover:bg-[#FFD166]">
                 Ver el menú <FiArrowDown size={16} aria-hidden="true" />
               </a>
-              <a href="#como-pedir" className="btn border border-crema/20 text-crema hover:bg-white/10">
+              <a href="#como-pedir" className="btn border border-crema/25 text-crema hover:-translate-y-0.5 hover:bg-white/10">
                 ¿Cómo pedir?
               </a>
             </div>
@@ -203,21 +224,23 @@ export default function CatalogoPage() {
                 <FiSliders size={15} className="text-maiz" aria-hidden="true" /> Sin o con extras
               </li>
               <li className="flex items-center gap-2">
-                <FiMessageCircle size={15} className="text-maiz" aria-hidden="true" /> Confirmas por WhatsApp
+                <FiCheckCircle size={15} className="text-maiz" aria-hidden="true" /> Directo a la cocina
               </li>
             </ul>
           </div>
-          <PortadaComal />
         </div>
       </section>
 
       {/* Cómo pedir */}
-      <section id="como-pedir" className="scroll-mt-20 border-b border-borde bg-crema/70">
+      <section id="como-pedir" className="scroll-mt-20 border-b border-borde bg-crema">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="etiqueta">Así de fácil</p>
-              <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight">
+              <p className="inline-flex items-center gap-2 rounded-full bg-maiz/25 px-3 py-1 text-xs font-bold text-[#7A4A00]">
+                <span className="h-1.5 w-1.5 rounded-full bg-maiz" aria-hidden="true" />
+                Así de fácil
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
                 Tres pasos y va al comal
               </h2>
             </div>
@@ -227,15 +250,27 @@ export default function CatalogoPage() {
             </p>
           </div>
           <ol className="mt-8 grid gap-4 md:grid-cols-3">
-            {PASOS.map((paso, indice) => (
-              <li key={paso.titulo} className="tarjeta relative overflow-hidden p-5">
-                <span className="font-display text-5xl font-semibold leading-none text-maiz/70">
-                  {String(indice + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 font-display text-xl font-semibold text-tinta">{paso.titulo}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-tinta/60">{paso.texto}</p>
-              </li>
-            ))}
+            {PASOS.map((paso, indice) => {
+              const acento = ACENTOS_PASOS[indice % ACENTOS_PASOS.length];
+              return (
+                <li
+                  key={paso.titulo}
+                  className={`tarjeta group relative overflow-hidden p-5 transition duration-200 hover:-translate-y-1 hover:shadow-papel ${acento.borde}`}
+                >
+                  <span
+                    className={`absolute -right-8 -top-8 h-28 w-28 rounded-full blur-2xl transition duration-300 group-hover:scale-125 ${acento.halo}`}
+                    aria-hidden="true"
+                  />
+                  <span
+                    className={`relative inline-grid h-12 w-12 place-items-center rounded-2xl font-display text-2xl font-bold shadow-sm ${acento.numero}`}
+                  >
+                    {String(indice + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="relative mt-3 font-display text-xl font-bold text-tinta">{paso.titulo}</h3>
+                  <p className="relative mt-1.5 text-sm leading-relaxed text-tinta/65">{paso.texto}</p>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </section>
@@ -245,8 +280,11 @@ export default function CatalogoPage() {
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="etiqueta">El menú de hoy</p>
-              <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+              <p className="inline-flex items-center gap-2 rounded-full bg-turquesa-soft px-3 py-1 text-xs font-bold text-[#075E58]">
+                <span className="h-1.5 w-1.5 rounded-full bg-turquesa" aria-hidden="true" />
+                El menú de hoy
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
                 Escoge tus pupusas
               </h2>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-tinta/60">
