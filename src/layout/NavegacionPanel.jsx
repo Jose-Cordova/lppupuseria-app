@@ -30,7 +30,6 @@ export default function NavegacionPanel({
     .slice(0, 2)
     .join("")
     .toUpperCase();
-  const etiquetaRol = usuario?.rol === "ADMIN" ? "Administrador" : "Vendedor";
 
   return (
     <div className={`flex h-full min-h-0 flex-col ${className}`}>
@@ -45,7 +44,7 @@ export default function NavegacionPanel({
         </Link>
       </div>
 
-      <p className="px-6 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-crema/35">
+      <p className="px-6 pb-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-crema/60">
         Operación
       </p>
       <nav className="flex-1 space-y-1 overflow-y-auto px-3" aria-label="Navegación del panel">
@@ -96,9 +95,6 @@ export default function NavegacionPanel({
           </span>
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-crema">{usuario?.nombre}</p>
-            <p className="truncate text-xs text-crema/45">
-              {etiquetaRol} · {usuario?.email}
-            </p>
           </div>
         </div>
         <button

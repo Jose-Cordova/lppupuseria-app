@@ -83,7 +83,7 @@
   }
 
   .etiqueta {
-    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-tinta/55;
+    @apply text-[11px] font-extrabold uppercase tracking-[0.14em] text-tinta/70;
   }
 
   .tarjeta {
