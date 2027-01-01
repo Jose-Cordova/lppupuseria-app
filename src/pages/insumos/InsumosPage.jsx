@@ -9,6 +9,7 @@ import {
   FiPlus,
   FiSearch,
 } from "react-icons/fi";
+import ChipActivo from "../../components/ui/ChipActivo";
 import EstadoVacio from "../../components/ui/EstadoVacio";
 import Paginacion from "../../components/ui/Paginacion";
 import InsumoFormDialog from "../../components/insumos/InsumoFormDialog";
@@ -201,8 +202,88 @@ export default function InsumosPage() {
             </EstadoVacio>
           </div>
         ) : (
-          <div className="tarjeta overflow-hidden">
-            <div className="overflow-x-auto">
+          <>
+            {/* Tarjetas en móvil/tablet: la tabla ancha no cabe sin scroll horizontal */}
+            <ul className="grid gap-3 md:grid-cols-2 xl:hidden">
+              {filas.map((insumo) => {
+                const bajoMinimo = Number(insumo.stockActual) <= Number(insumo.stockMinimo);
+                const ocupado = ocupadoId === insumo.id;
+                return (
+                  <li key={insumo.id} className="tarjeta flex flex-col p-4">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-semibold leading-snug text-tinta">{insumo.nombre}</p>
+                        <p className="mt-0.5 text-xs text-tinta/50">Se mide en {insumo.unidadMedida}</p>
+                      </div>
+                      <ChipActivo activo={insumo.activo} />
+                    </div>
+
+                    <dl className="mt-3 grid grid-cols-2 gap-2">
+                      <div className="rounded-xl bg-crema/70 px-3 py-2.5">
+                        <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-tinta/45">
+                          Stock actual
+                        </dt>
+                        <dd className="mt-1 text-sm font-semibold tabular-nums text-tinta">
+                          {numero(insumo.stockActual)}{" "}
+                          <span className="text-xs font-normal text-tinta/50">{insumo.unidadMedida}</span>
+                        </dd>
+                        {bajoMinimo && (
+                          <span className="chip mt-1.5 border-alerta/25 bg-alerta-bg text-alerta">
+                            Bajo mínimo
+                          </span>
+                        )}
+                      </div>
+                      <div className="rounded-xl bg-crema/70 px-3 py-2.5">
+                        <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-tinta/45">
+                          Stock mínimo
+                        </dt>
+                        <dd className="mt-1 text-sm font-semibold tabular-nums text-tinta/70">
+                          {numero(insumo.stockMinimo)}{" "}
+                          <span className="text-xs font-normal text-tinta/50">{insumo.unidadMedida}</span>
+                        </dd>
+                      </div>
+                      <div className="col-span-2 flex items-center justify-between rounded-xl bg-crema/70 px-3 py-2.5">
+                        <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-tinta/45">
+                          Precio extra
+                        </dt>
+                        <dd className="text-sm font-semibold tabular-nums text-tinta">
+                          {moneda(insumo.precioExtra)}
+                        </dd>
+                      </div>
+                    </dl>
+
+                    <div className="mt-4 grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        className="btn btn-secundario w-full"
+                        onClick={() => abrirEditar(insumo)}
+                      >
+                        <FiEdit2 size={15} aria-hidden="true" /> Editar
+                      </button>
+                      <button
+                        type="button"
+                        className={`btn w-full ${insumo.activo ? "btn-peligro" : "btn-verde"}`}
+                        disabled={ocupado}
+                        onClick={() => alternarActivo(insumo)}
+                      >
+                        {ocupado ? (
+                          <FiLoader className="animate-spin" size={15} aria-hidden="true" />
+                        ) : insumo.activo ? (
+                          <FiEyeOff size={15} aria-hidden="true" />
+                        ) : (
+                          <FiEye size={15} aria-hidden="true" />
+                        )}
+                        {insumo.activo ? "Desactivar" : "Activar"}
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* Tabla en pantallas grandes */}
+            <div className="tarjeta hidden overflow-hidden xl:block">
+              <div className="overflow-x-auto">
               <table className="w-full min-w-[840px] text-left text-sm">
                 <thead className="border-b border-borde bg-tinta/[0.055] text-[11px] uppercase tracking-[0.12em] text-tinta/70">
                   <tr>
@@ -242,19 +323,7 @@ export default function InsumosPage() {
                           {moneda(insumo.precioExtra)}
                         </td>
                         <td className="px-4 py-3.5">
-                          <span
-                            className={`chip ${
-                              insumo.activo
-                                ? "border-exito/25 bg-exito-bg text-exito"
-                                : "border-borde-fuerte bg-tinta/[0.06] text-tinta/55"
-                            }`}
-                          >
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full ${insumo.activo ? "bg-exito" : "bg-tinta/35"}`}
-                              aria-hidden="true"
-                            />
-                            {insumo.activo ? "Activo" : "Inactivo"}
-                          </span>
+                          <ChipActivo activo={insumo.activo} />
                         </td>
                         <td className="px-4 py-3.5 sm:px-5">
                           <div className="flex items-center justify-end gap-1">
@@ -286,9 +355,10 @@ export default function InsumosPage() {
                     );
                   })}
                 </tbody>
-              </table>
+                </table>
+              </div>
             </div>
-          </div>
+          </>
         )}
       </div>
 
