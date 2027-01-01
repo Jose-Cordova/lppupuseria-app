@@ -245,12 +245,6 @@ export default function Login() {
               ))}
             </div>
           </div>
-
-          <p className="mt-6 text-center text-xs text-tinta/50">
-            <Link to="/" className="enlace">
-              ← Volver al menú
-            </Link>
-          </p>
         </div>
       </main>
     </div>

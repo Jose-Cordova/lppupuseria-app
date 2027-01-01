@@ -204,14 +204,14 @@ export default function InsumosPage() {
           <div className="tarjeta overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[840px] text-left text-sm">
-                <thead className="border-b border-borde bg-crema/70 text-[11px] uppercase tracking-[0.12em] text-tinta/50">
+                <thead className="border-b border-borde bg-tinta/[0.055] text-[11px] uppercase tracking-[0.12em] text-tinta/70">
                   <tr>
-                    <th scope="col" className="px-4 py-3 font-semibold sm:px-5">Insumo</th>
-                    <th scope="col" className="px-4 py-3 font-semibold">Stock actual</th>
-                    <th scope="col" className="px-4 py-3 font-semibold">Stock mínimo</th>
-                    <th scope="col" className="px-4 py-3 font-semibold">Precio extra</th>
-                    <th scope="col" className="px-4 py-3 font-semibold">Estado</th>
-                    <th scope="col" className="px-4 py-3 text-right font-semibold sm:px-5">Acciones</th>
+                    <th scope="col" className="px-4 py-3 font-extrabold sm:px-5">Insumo</th>
+                    <th scope="col" className="px-4 py-3 font-extrabold">Stock actual</th>
+                    <th scope="col" className="px-4 py-3 font-extrabold">Stock mínimo</th>
+                    <th scope="col" className="px-4 py-3 font-extrabold">Precio extra</th>
+                    <th scope="col" className="px-4 py-3 font-extrabold">Estado</th>
+                    <th scope="col" className="px-4 py-3 text-right font-extrabold sm:px-5">Acciones</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-borde">
