@@ -135,12 +135,6 @@ export default function DetallePedidoDialog({
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <BadgeEstado estado={pedido.estado} />
-          <span className="text-xs text-tinta/50">Creado: {fechaHora(pedido.creadoEn)}</span>
-          {pedido.actualizadoEn && pedido.actualizadoEn !== pedido.creadoEn && (
-            <span className="text-xs text-tinta/50">
-              · Actualizado: {fechaHora(pedido.actualizadoEn)}
-            </span>
-          )}
         </div>
 
         <dl className="grid gap-3 rounded-2xl bg-crema/70 p-4 sm:grid-cols-2">

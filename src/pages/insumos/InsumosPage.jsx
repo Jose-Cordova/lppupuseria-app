@@ -24,7 +24,6 @@ const ORDENES = [
   { valor: "stockActual,asc", etiqueta: "Stock actual: menor primero" },
   { valor: "stockActual,desc", etiqueta: "Stock actual: mayor primero" },
   { valor: "precioExtra,desc", etiqueta: "Precio extra: mayor primero" },
-  { valor: "actualizadoEn,desc", etiqueta: "Actualizados recientemente" },
 ];
 
 const OPCIONES_ACTIVO = [
