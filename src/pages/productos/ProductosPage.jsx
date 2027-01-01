@@ -10,6 +10,7 @@ import {
   FiPlus,
   FiSearch,
 } from "react-icons/fi";
+import ChipActivo from "../../components/ui/ChipActivo";
 import EstadoVacio from "../../components/ui/EstadoVacio";
 import Paginacion from "../../components/ui/Paginacion";
 import ProductoFormDialog from "../../components/productos/ProductoFormDialog";
@@ -201,8 +202,95 @@ export default function ProductosPage() {
             </EstadoVacio>
           </div>
         ) : (
-          <div className="tarjeta overflow-hidden">
-            <div className="overflow-x-auto">
+          <>
+            {/* Tarjetas en móvil/tablet: la tabla ancha no cabe sin scroll horizontal */}
+            <ul className="grid gap-3 md:grid-cols-2 xl:hidden">
+              {filas.map((producto) => {
+                const ocupado = ocupadoId === producto.id;
+                const receta = producto.insumos || [];
+                return (
+                  <li key={producto.id} className="tarjeta flex flex-col p-4">
+                    <div className="flex items-start gap-3">
+                      <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-2xl border border-borde bg-crema">
+                        {producto.imagenUrl ? (
+                          <img
+                            src={producto.imagenUrl}
+                            alt=""
+                            className="h-full w-full object-cover"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <FiImage className="text-tinta/25" size={20} aria-hidden="true" />
+                        )}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-start justify-between gap-2">
+                          <p className="font-semibold leading-snug text-tinta">{producto.nombre}</p>
+                          <ChipActivo activo={producto.activo} />
+                        </div>
+                        {producto.descripcion && (
+                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-tinta/55">
+                            {producto.descripcion}
+                          </p>
+                        )}
+                        <p className="mt-2 font-display text-lg font-bold tabular-nums text-tinta">
+                          {moneda(producto.precio)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-3">
+                      <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-tinta/45">
+                        Receta
+                      </p>
+                      <div className="mt-1.5 flex flex-wrap gap-1">
+                        {receta.length === 0 ? (
+                          <span className="text-xs text-tinta/45">Sin insumos</span>
+                        ) : (
+                          receta.map((item) => (
+                            <span
+                              key={item.insumoId}
+                              className="chip border-borde bg-crema/70 font-medium text-tinta/65"
+                            >
+                              {item.insumoNombre} {numero(item.cantidad)} {item.unidadMedida}
+                            </span>
+                          ))
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="mt-4 grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        className="btn btn-secundario w-full"
+                        onClick={() => abrirEditar(producto)}
+                      >
+                        <FiEdit2 size={15} aria-hidden="true" /> Editar
+                      </button>
+                      <button
+                        type="button"
+                        className={`btn w-full ${producto.activo ? "btn-peligro" : "btn-verde"}`}
+                        disabled={ocupado}
+                        onClick={() => alternarActivo(producto)}
+                      >
+                        {ocupado ? (
+                          <FiLoader className="animate-spin" size={15} aria-hidden="true" />
+                        ) : producto.activo ? (
+                          <FiEyeOff size={15} aria-hidden="true" />
+                        ) : (
+                          <FiEye size={15} aria-hidden="true" />
+                        )}
+                        {producto.activo ? "Desactivar" : "Activar"}
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* Tabla en pantallas grandes */}
+            <div className="tarjeta hidden overflow-hidden xl:block">
+              <div className="overflow-x-auto">
               <table className="w-full min-w-[880px] text-left text-sm">
                 <thead className="border-b border-borde bg-tinta/[0.055] text-[11px] uppercase tracking-[0.12em] text-tinta/70">
                   <tr>
@@ -264,19 +352,7 @@ export default function ProductosPage() {
                           </div>
                         </td>
                         <td className="px-4 py-3.5">
-                          <span
-                            className={`chip ${
-                              producto.activo
-                                ? "border-exito/25 bg-exito-bg text-exito"
-                                : "border-borde-fuerte bg-tinta/[0.06] text-tinta/55"
-                            }`}
-                          >
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full ${producto.activo ? "bg-exito" : "bg-tinta/35"}`}
-                              aria-hidden="true"
-                            />
-                            {producto.activo ? "Activo" : "Inactivo"}
-                          </span>
+                          <ChipActivo activo={producto.activo} />
                         </td>
                         <td className="px-4 py-3.5 sm:px-5">
                           <div className="flex items-center justify-end gap-1">
@@ -308,9 +384,10 @@ export default function ProductosPage() {
                     );
                   })}
                 </tbody>
-              </table>
+                </table>
+              </div>
             </div>
-          </div>
+          </>
         )}
       </div>
 
