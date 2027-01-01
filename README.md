@@ -20,7 +20,6 @@ Variables de entorno (copiar `.env.example` a `.env` si quieres cambiarlas):
 | Variable | Por defecto | Uso |
 |---|---|---|
 | `VITE_API_URL` | `/api` | Base de las peticiones a la API |
-| `VITE_WHATSAPP_NUMERO` | `50370000000` | Número del enlace `wa.me` (solo dígitos, con código de país) |
 
 ## Scripts
 
@@ -45,4 +44,4 @@ El `Dockerfile` compila con Node 22 y sirve `dist/` con nginx. `nginx.conf` hace
 - `src/layout/`: panel interno y navegación por rol.
 - `src/pages/`: catálogo público, pedidos, dashboard, productos, insumos, sin permiso y 404.
 - `src/services/`: llamadas a la API.
-- `src/utils/`: formato, fechas El Salvador, estados de pedido, mapeo de errores por campo, WhatsApp y listados paginados.
+- `src/utils/`: formato, fechas El Salvador, estados de pedido, ajustes, mapeo de errores por campo y listados paginados.

@@ -2,7 +2,6 @@ import { useState } from "react";
 import {
   FiCheckCircle,
   FiLoader,
-  FiMessageCircle,
   FiMinus,
   FiPlus,
   FiShoppingBag,
@@ -14,7 +13,7 @@ import BadgeEstado from "../ui/BadgeEstado";
 import Campo from "../ui/Campo";
 import { mensajeError, moneda, numero } from "../../utils/formato";
 import { erroresDeApi, repartirErrores } from "../../utils/erroresCampos";
-import { enlaceWhatsApp, resumenAjustes } from "../../utils/whatsapp";
+import { resumenAjustes } from "../../utils/ajustes";
 import * as pedidoService from "../../services/pedidoService";
 
 const FORM_VACIO = { clienteNombre: "", clienteTelefono: "", notas: "" };
@@ -126,7 +125,7 @@ export default function CarritoDrawer({ onCerrar, carrito }) {
           <h3 className="mt-3 font-display text-2xl font-semibold text-tinta">¡Pedido recibido!</h3>
           <p className="mt-1 max-w-sm text-sm leading-relaxed text-tinta/60">
             Tu pedido <span className="font-semibold text-tinta">#{pedidoCreado.id}</span> quedó
-            registrado y lo preparamos por orden de llegada.
+            registrado y ya entró a la cola de la cocina. Lo preparamos por orden de llegada.
           </p>
         </div>
 
@@ -160,19 +159,9 @@ export default function CarritoDrawer({ onCerrar, carrito }) {
           <p className="mt-2 text-xs text-tinta/50">A nombre de {pedidoCreado.clienteNombre}</p>
         </div>
 
-        <div className="space-y-2">
-          <a
-            className="btn btn-verde w-full"
-            href={enlaceWhatsApp(pedidoCreado)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FiMessageCircle size={18} aria-hidden="true" /> Enviar pedido por WhatsApp
-          </a>
-          <p className="text-center text-xs leading-relaxed text-tinta/50">
-            Se abrirá WhatsApp con el resumen listo para enviar a la pupusería.
-          </p>
-        </div>
+        <p className="rounded-2xl bg-crema/70 px-4 py-3 text-center text-xs leading-relaxed text-tinta/60">
+          Tu pedido ya está en la cola de la cocina. No tienes que enviar nada más.
+        </p>
 
         <button type="button" className="btn btn-secundario w-full" onClick={cerrarYReiniciar}>
           Hacer otro pedido
@@ -303,7 +292,7 @@ export default function CarritoDrawer({ onCerrar, carrito }) {
             />
           </Campo>
           <Campo
-            etiqueta="Teléfono o WhatsApp"
+            etiqueta="Teléfono de contacto"
             htmlFor="clienteTelefono"
             error={errores.campos.clienteTelefono}
             ayuda="Opcional. Para avisarte cuando esté listo."
@@ -380,7 +369,7 @@ export default function CarritoDrawer({ onCerrar, carrito }) {
             )}
           </button>
           <p className="text-center text-[11px] text-tinta/45">
-            Luego podrás enviar el resumen por WhatsApp a la pupusería.
+            Tu pedido entra directo a la cola de la cocina; no tienes que enviar nada más.
           </p>
         </div>
       </form>

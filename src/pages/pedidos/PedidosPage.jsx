@@ -26,7 +26,7 @@ import {
 } from "../../utils/estadosPedido";
 import { fechaHora } from "../../utils/fechaSV";
 import { mensajeError, moneda } from "../../utils/formato";
-import { resumenAjustes } from "../../utils/whatsapp";
+import { resumenAjustes } from "../../utils/ajustes";
 import { confirmar } from "../../utils/alertas";
 import * as pedidoService from "../../services/pedidoService";
 
